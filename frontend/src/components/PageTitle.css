@@ -11,9 +11,19 @@
   text-align: center;
 }
 
+.page-title--compact {
+  width: fit-content;
+  max-width: 100%;
+  padding: 20px 64px;
+}
+
 @media (max-width: 1023px) {
   .page-title {
     padding: 22px 28px;
+  }
+
+  .page-title--compact {
+    padding: 18px 44px;
   }
 }
 
@@ -21,5 +31,9 @@
   .page-title {
     padding: 18px 20px;
     border-radius: 32px;
+  }
+
+  .page-title--compact {
+    padding: 14px 36px;
   }
 }
