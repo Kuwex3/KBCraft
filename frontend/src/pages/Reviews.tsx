@@ -1,3 +1,4 @@
+import PageTitle from '../components/PageTitle'
 import ReviewCard from '../components/ReviewCard'
 import { reviews } from '../data/reviews'
 import './Reviews.css'
@@ -5,7 +6,7 @@ import './Reviews.css'
 export default function Reviews() {
   return (
     <section className="reviews">
-      <h1 className="reviews__title">Отзывы покупателей</h1>
+      <PageTitle>Отзывы покупателей</PageTitle>
 
       <div className="reviews__grid">
         {reviews.map((review) => (

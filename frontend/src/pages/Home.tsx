@@ -3,7 +3,11 @@ import ProductCard from '../components/ProductCard'
 import { products } from '../data/products'
 import './Home.css'
 
+const FEATURED_COUNT = 8
+
 export default function Home() {
+  const featured = products.slice(0, FEATURED_COUNT)
+
   return (
     <div className="home">
       <section className="hero">
@@ -21,7 +25,7 @@ export default function Home() {
         <h2 className="showcase__title">Продаём лучшие девайсы для вашего рабочего и игрового места!</h2>
 
         <div className="showcase__grid">
-          {products.map((product) => (
+          {featured.map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}
         </div>
