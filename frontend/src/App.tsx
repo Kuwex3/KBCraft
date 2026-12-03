@@ -1,12 +1,14 @@
 import { Routes, Route } from 'react-router-dom'
 import Layout from './components/Layout'
 import Home from './pages/Home'
+import Reviews from './pages/Reviews'
 
 export default function App() {
   return (
     <Routes>
       <Route element={<Layout />}>
         <Route path="/" element={<Home />} />
+        <Route path="/reviews" element={<Reviews />} />
       </Route>
     </Routes>
   )
