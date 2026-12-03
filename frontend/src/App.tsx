@@ -3,6 +3,7 @@ import Layout from './components/Layout'
 import Home from './pages/Home'
 import Catalog from './pages/Catalog'
 import Reviews from './pages/Reviews'
+import Faq from './pages/Faq'
 
 export default function App() {
   return (
@@ -11,6 +12,7 @@ export default function App() {
         <Route path="/" element={<Home />} />
         <Route path="/catalog" element={<Catalog />} />
         <Route path="/reviews" element={<Reviews />} />
+        <Route path="/faq" element={<Faq />} />
       </Route>
     </Routes>
   )
