@@ -11,6 +11,7 @@ import Cart from './pages/Cart'
 import Checkout from './pages/Checkout'
 import Support from './pages/Support'
 import Contacts from './pages/Contacts'
+import Partners from './pages/Partners'
 import NotFound from './pages/NotFound'
 
 export default function App() {
@@ -28,6 +29,7 @@ export default function App() {
         <Route path="/checkout" element={<Checkout />} />
         <Route path="/support" element={<Support />} />
         <Route path="/contacts" element={<Contacts />} />
+        <Route path="/partners" element={<Partners />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>

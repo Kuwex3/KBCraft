@@ -1,0 +1,18 @@
+.divider {
+  height: 2px;
+  margin: 32px 0;
+  border: 0;
+  background: linear-gradient(90deg, transparent, #111 50%, transparent);
+}
+
+@media (max-width: 1023px) {
+  .divider {
+    margin: 28px 0;
+  }
+}
+
+@media (max-width: 599px) {
+  .divider {
+    margin: 24px 0;
+  }
+}
