@@ -34,9 +34,9 @@ export default function Cart() {
 
       <div className="cart__summary">
         <p className="cart__total">Итого: {formatPrice(total)}</p>
-        <button type="button" className="cart__pay">
+        <Link to="/checkout" className="cart__pay">
           Оплатить
-        </button>
+        </Link>
       </div>
     </section>
   )
