@@ -5,6 +5,7 @@ import Catalog from './pages/Catalog'
 import Reviews from './pages/Reviews'
 import Faq from './pages/Faq'
 import About from './pages/About'
+import Custom from './pages/Custom'
 
 export default function App() {
   return (
@@ -15,6 +16,7 @@ export default function App() {
         <Route path="/reviews" element={<Reviews />} />
         <Route path="/faq" element={<Faq />} />
         <Route path="/about" element={<About />} />
+        <Route path="/custom" element={<Custom />} />
       </Route>
     </Routes>
   )

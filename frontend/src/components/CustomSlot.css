@@ -1,0 +1,91 @@
+.custom-slot {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  padding: 14px 22px 14px 14px;
+  border: 2px solid transparent;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+
+@media (hover: hover) {
+  .custom-slot:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+  }
+}
+
+.custom-slot:focus-visible {
+  outline: 3px solid var(--color-blue);
+  outline-offset: 2px;
+}
+
+.custom-slot--selected {
+  border-color: var(--color-accent);
+}
+
+.custom-slot__image {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+}
+
+.custom-slot__info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.custom-slot__title {
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.custom-slot__choice {
+  font-size: 14px;
+  line-height: 1.3;
+  color: #4a5a63;
+  overflow-wrap: anywhere;
+}
+
+.custom-slot__price {
+  font-size: 22px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+@media (max-width: 599px) {
+  .custom-slot {
+    grid-template-columns: 56px minmax(0, 1fr) auto;
+    gap: 12px;
+    padding: 12px 16px 12px 12px;
+    border-radius: 20px;
+  }
+
+  .custom-slot__image {
+    width: 56px;
+    height: 56px;
+  }
+
+  .custom-slot__title {
+    font-size: 16px;
+  }
+
+  .custom-slot__choice {
+    font-size: 13px;
+  }
+
+  .custom-slot__price {
+    font-size: 17px;
+  }
+}

@@ -1,12 +1,10 @@
 import type { Product } from '../types/product'
+import { formatPrice } from '../utils/formatPrice'
 import './ProductCard.css'
 
 interface ProductCardProps {
   product: Product
 }
-
-const formatPrice = (value: number) =>
-  new Intl.NumberFormat('ru-RU').format(value) + ' ₽'
 
 export default function ProductCard({ product }: ProductCardProps) {
   return (

@@ -4,7 +4,7 @@ import './Header.css'
 
 const leftLinks = [
   { to: '/catalog', label: 'Каталог' },
-  { to: '/diy', label: 'Сделай сам' },
+  { to: '/custom', label: 'Сделай сам' },
   { to: '/partners', label: 'Партнёры' },
   { to: '/about', label: 'О нас' },
 ]
