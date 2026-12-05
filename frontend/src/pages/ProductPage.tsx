@@ -1,5 +1,7 @@
 import { useParams } from 'react-router-dom'
+import AddToCartButton from '../components/AddToCartButton'
 import { products } from '../data/products'
+import { productToCartItem } from '../utils/cartItems'
 import { formatPrice } from '../utils/formatPrice'
 import NotFound from './NotFound'
 import './ProductPage.css'
@@ -23,9 +25,11 @@ export default function ProductPage() {
         <p className="product-page__price">{formatPrice(product.price)}</p>
         <p className="product-page__description">{product.description}</p>
 
-        <button type="button" className="product-page__button">
-          Добавить в корзину
-        </button>
+        <AddToCartButton
+          className="product-page__button"
+          label="Добавить в корзину"
+          item={productToCartItem(product)}
+        />
       </div>
     </section>
   )

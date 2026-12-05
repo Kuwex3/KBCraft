@@ -96,3 +96,8 @@
   outline-offset: 4px;
   border-radius: 16px;
 }
+
+.product-card__button {
+  min-width: 148px;
+  text-align: center;
+}

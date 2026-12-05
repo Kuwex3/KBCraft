@@ -1,13 +1,17 @@
 import { useState } from 'react'
+import AddToCartButton from '../components/AddToCartButton'
 import CustomSlot from '../components/CustomSlot'
 import OptionModal from '../components/OptionModal'
 import PageTitle from '../components/PageTitle'
 import { customCategories } from '../data/custom'
+import type { NewCartItem } from '../types/cart'
 import type { CategoryId } from '../types/custom'
 import { formatPrice } from '../utils/formatPrice'
 import './Custom.css'
 
 type Selection = Partial<Record<CategoryId, string>>
+
+const BUILD_IMAGE = '/images/case.png'
 
 export default function Custom() {
   const [selection, setSelection] = useState<Selection>({})
@@ -23,6 +27,18 @@ export default function Custom() {
   const total = chosen.reduce((sum, item) => sum + (item.option?.price ?? 0), 0)
   const chosenCount = chosen.filter((item) => item.option).length
   const isComplete = chosenCount === customCategories.length
+
+  const buildItem: NewCartItem | null = isComplete
+    ? {
+        kind: 'build',
+        name: 'Сборка «Сделай сам»',
+        price: total,
+        image: BUILD_IMAGE,
+        description: chosen
+          .map(({ category, option }) => `${category.title}: ${option?.name}`)
+          .join(' · '),
+      }
+    : null
 
   const handleSelect = (optionId: string) => {
     if (!activeId) return
@@ -65,9 +81,11 @@ export default function Custom() {
               </span>
             </div>
 
-            <button type="button" className="custom__submit" disabled={!isComplete}>
-              Добавить в корзину
-            </button>
+            <AddToCartButton
+              className="custom__submit"
+              label="Добавить в корзину"
+              item={buildItem}
+            />
           </div>
         </div>
       </div>

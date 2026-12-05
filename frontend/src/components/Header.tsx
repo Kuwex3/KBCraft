@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
+import { useCart } from '../hooks/useCart'
 import './Header.css'
 
 const leftLinks = [
@@ -20,6 +21,7 @@ const allLinks = [...leftLinks, ...rightLinks]
 
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false)
+  const { count } = useCart()
 
   const closeMenu = () => setIsOpen(false)
 
@@ -46,12 +48,18 @@ export default function Header() {
           ))}
         </nav>
 
-        <Link to="/cart" className="header__cart" aria-label="Корзина" onClick={closeMenu}>
+        <Link
+          to="/cart"
+          className="header__cart"
+          aria-label={`Корзина, товаров: ${count}`}
+          onClick={closeMenu}
+        >
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
             <path d="M3 6h18" />
             <path d="M16 10a4 4 0 0 1-8 0" />
           </svg>
+          {count > 0 && <span className="header__cart-count">{count > 99 ? '99+' : count}</span>}
         </Link>
 
         <button

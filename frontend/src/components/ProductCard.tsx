@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom'
 import type { Product } from '../types/product'
+import { productToCartItem } from '../utils/cartItems'
 import { formatPrice } from '../utils/formatPrice'
+import AddToCartButton from './AddToCartButton'
 import './ProductCard.css'
 
 interface ProductCardProps {
@@ -17,9 +19,11 @@ export default function ProductCard({ product }: ProductCardProps) {
         <h3 className="product-card__name">{product.name}</h3>
         <p className="product-card__price">от {formatPrice(product.price)}</p>
       </Link>
-      <button className="product-card__button" type="button">
-        Купить
-      </button>
+      <AddToCartButton
+        className="product-card__button"
+        label="Купить"
+        item={productToCartItem(product)}
+      />
     </article>
   )
 }

@@ -7,6 +7,7 @@ import Reviews from './pages/Reviews'
 import Faq from './pages/Faq'
 import About from './pages/About'
 import Custom from './pages/Custom'
+import Cart from './pages/Cart'
 import NotFound from './pages/NotFound'
 
 export default function App() {
@@ -20,6 +21,7 @@ export default function App() {
         <Route path="/faq" element={<Faq />} />
         <Route path="/about" element={<About />} />
         <Route path="/custom" element={<Custom />} />
+        <Route path="/cart" element={<Cart />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
