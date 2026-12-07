@@ -28,8 +28,10 @@ cd ./frontend/
 npm install
 npm run dev
 ```
+Open http://localhost:5173
 ### And you can also using Docker
 ``` bash
 cd ./frontend/
-docker compose up --build   #flag only for first start
+docker compose up
 ```
+Open http://localhost:8080
